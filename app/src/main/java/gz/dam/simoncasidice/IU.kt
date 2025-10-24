@@ -14,20 +14,21 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 fun IU(miViewModel: MyViewModel) {
+
+    val puntuacionActual by miViewModel.puntuacion.observeAsState(0)
 
     Column(
         modifier = Modifier.fillMaxSize(), // Ocupa toda la pantalla
@@ -56,6 +57,9 @@ fun IU(miViewModel: MyViewModel) {
 
         // Botón de Start
         Boton_Start(miViewModel, Colores.CLASE_START)
+
+        puntuacion(puntuacionActual)
+
     }
 
 }
@@ -120,6 +124,16 @@ fun Boton_Start(miViewModel: MyViewModel, enumColor: Colores) {
         )
     }
 }
+
+@Composable
+fun puntuacion(puntuacionActual: Int){
+    Text(
+        text = "Puntos: $puntuacionActual",
+        fontSize = 25.sp,
+    )
+
+}
+
 
 /**
  * Preview de la interfaz de usuario

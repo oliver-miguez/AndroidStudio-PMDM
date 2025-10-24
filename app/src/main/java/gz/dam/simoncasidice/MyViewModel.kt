@@ -2,11 +2,17 @@ package gz.dam.simoncasidice
 
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
 class MyViewModel() : ViewModel() {
 
     var _numbers = mutableStateOf(0) // variable privada mutable que almacena un número entero
+
+    var _puntuacion = MutableLiveData(0)
+    val puntuacion: MutableLiveData<Int> = _puntuacion
+
+    // inicializa el ViewModel
 
     // constructor
     init {
@@ -34,12 +40,21 @@ class MyViewModel() : ViewModel() {
         Log.d("ViewModel", "comprobamos")
         return if (ordinal == Datos.numero) {
             Log.d("ViewModel", "es correcto")
+            _puntuacion.value = (_puntuacion.value ?: 0) + 1
+            Log.d("ViewModel", "Puntuación actual: ${_puntuacion.value}")
             true
         } else {
             Log.d("ViewModel", "no es correcto")
+
+            val puntuacionActual = _puntuacion.value ?: 0
+            if (puntuacionActual > 0) {
+                _puntuacion.value = puntuacionActual - 1
+            }
             false
         }
     }
+
+
 
 }
 
